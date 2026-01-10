@@ -77,12 +77,16 @@ const SignInSlice = createSlice({
         state.uuid = action.payload.uuid;
         state.student_id = action.payload.student_id;
 
+        // // 🔥 STORE IN LOCALSTORAGE
+        // localStorage.setItem("uuid", action.payload.uuid);
+        // localStorage.setItem(
+        //   "student_id",
+        //   action.payload.student_id.toString()
+        // );
         // 🔥 STORE IN LOCALSTORAGE
         localStorage.setItem("uuid", action.payload.uuid);
-        localStorage.setItem(
-          "student_id",
-          action.payload.student_id.toString()
-        );
+        localStorage.setItem("student_id", action.payload.student_id);
+
       })
       .addCase(login.rejected, (state, action) => {
         state.loading = false;

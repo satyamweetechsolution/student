@@ -70,12 +70,19 @@ function Institute() {
                                 />
 
                                 <div
-                                    onClick={() => handleFavoriteClick(institute.id)}
+                                    onClick={(e) => {
+                                        e.stopPropagation(); // 🛑 STOP navigation
+                                        handleFavoriteClick(institute.id);
+                                    }}
                                     className="absolute top-2 right-2 bg-gray-200 p-1.5 rounded-full shadow cursor-pointer"
                                 >
                                     <Heart
                                         size={20}
-                                        className={isFavorite ? "text-red-500 fill-red-500" : "text-gray-600"}
+                                        className={
+                                            isFavorite
+                                                ? "text-red-500 fill-red-500"
+                                                : "text-gray-600"
+                                        }
                                     />
                                 </div>
                             </div>
@@ -99,7 +106,9 @@ function Institute() {
                                 )}
 
                                 <span
-                                    className={`inline-block ml-2 text-[11px] px-2 py-0.5 rounded-md ${institute.isActive ? "text-green-700 bg-green-100" : "text-red-700 bg-red-100"
+                                    className={`inline-block ml-2 text-[11px] px-2 py-0.5 rounded-md ${institute.isActive
+                                        ? "text-green-700 bg-green-100"
+                                        : "text-red-700 bg-red-100"
                                         }`}
                                 >
                                     {institute.status}

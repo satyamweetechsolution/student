@@ -29,7 +29,7 @@ const Header = ({ setCollapsed }) => {
       time: "1 hour ago"
     }
   ];
-  
+
   const navigate = useNavigate();
   const location = useLocation();
   const breadcrumbs = getBreadcrumbData(location.pathname);
@@ -68,13 +68,12 @@ const Header = ({ setCollapsed }) => {
               {index > 0 && (
                 <ChevronRight className="h-4 w-4 text-gray-500" />
               )}
-              <Link 
+              <Link
                 to={item.path}
-                className={`${
-                  index === breadcrumbs.length - 1 
-                    ? "font-medium text-gray-900 dark:text-gray-100"
-                    : "text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
-                }`}
+                className={`${index === breadcrumbs.length - 1
+                  ? "font-medium text-gray-900 dark:text-gray-100"
+                  : "text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
+                  }`}
               >
                 {item.label}
               </Link>
@@ -95,14 +94,14 @@ const Header = ({ setCollapsed }) => {
               )}
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-80 border-none p-0" style={{ background: 'var(--theme-bg)' }}>
+          <DropdownMenuContent align="end" className="w-80 border-none p-0 bg-white">
             <div className="flex items-center justify-between px-4 py-3 border-b">
               <h2 className="font-semibold">Notifications</h2>
               <span className="text-xs text-gray-500">{notificationCount} new</span>
             </div>
             <div className="max-h-[300px] overflow-auto">
               {notifications.map((notification) => (
-                <DropdownMenuItem 
+                <DropdownMenuItem
                   key={notification.id}
                   className="px-4 py-3 focus:bg-gray-100 dark:focus:bg-gray-800 focus:outline-none cursor-pointer last:border-b-0"
                 >
@@ -115,8 +114,8 @@ const Header = ({ setCollapsed }) => {
               ))}
             </div>
             <div className="p-2 border-t">
-              <Button 
-                variant="ghost" 
+              <Button
+                variant="ghost"
                 className="w-full justify-between hover:bg-gray-100 dark:hover:bg-gray-800"
                 onClick={handleSeeAllNotifications}
               >
@@ -127,13 +126,13 @@ const Header = ({ setCollapsed }) => {
           </DropdownMenuContent>
         </DropdownMenu>
 
-        <DropdownMenu>
+        <DropdownMenu className="bg-white">
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="icon">
               <User className="h-5 w-5" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-40 mt-2 border-none" style={{ background: 'var(--theme-bg)' }}>
+          <DropdownMenuContent className="w-40 mt-2 border-none bg-white">
             <DropdownMenuItem className="focus:bg-gray-100 dark:focus:bg-gray-800 focus:outline-none cursor-pointer px-3 py-2">
               <User className="mr-2 h-4 w-4" />
               Profile
@@ -142,7 +141,7 @@ const Header = ({ setCollapsed }) => {
               <Settings className="mr-2 h-4 w-4" />
               Settings
             </DropdownMenuItem>
-            <DropdownMenuItem 
+            <DropdownMenuItem
               className="focus:bg-gray-100 dark:focus:bg-gray-800 focus:outline-none cursor-pointer px-3 py-2 text-red-600 dark:text-red-400"
               onClick={handleLogout}
             >

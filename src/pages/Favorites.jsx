@@ -31,7 +31,7 @@ const Favorites = () => {
                         {list.map((item) => {
                             const details =
                                 item?.institute?.institutePrimaryDetails?.[0];
-                            
+
                             return (
                                 <div
                                     key={item.favorite_institute_id}

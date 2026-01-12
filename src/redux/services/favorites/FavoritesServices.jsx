@@ -1,6 +1,7 @@
 // import { baseUrl } from "@/apiurl/BaseUrl";
 // import { apiInstance } from "../ApiInstance";
 
+// // Fetch favorite institutes
 // export const fetchFavoriteInstitutesService = async ({ page = 1, limit = 10 }) => {
 //     const token = localStorage.getItem("uuid");
 //     try {
@@ -9,25 +10,19 @@
 //                 Authorization: `Bearer ${token}`,
 //                 "Content-Type": "application/json",
 //             },
-//             params: {
-//                 page: parseInt(page),
-//                 limit: parseInt(limit)
-//             }
+//             params: { page: parseInt(page), limit: parseInt(limit) }
 //         });
-
 //         return response.data;
 //     } catch (error) {
 //         throw error;
 //     }
 // };
 
-// // ✅ ADD Favorite Institute (NEW)
-// export const addFavoriteInstituteService = async ({ institute_id }) => {
+// // Toggle favorite (GET API)
+// export const toggleFavoriteInstituteService = async (instituteId) => {
 //     const token = localStorage.getItem("uuid");
-
-//     const response = await apiInstance.post(
-//         `${baseUrl}/favorite-institute`,
-//         { institute_id },
+//     const response = await apiInstance.get(
+//         `${baseUrl}/favorite-institute/${instituteId}`,
 //         {
 //             headers: {
 //                 Authorization: `Bearer ${token}`,
@@ -35,38 +30,45 @@
 //             },
 //         }
 //     );
-
 //     return response.data;
 // };
-
 
 
 
 import { baseUrl } from "@/apiurl/BaseUrl";
 import { apiInstance } from "../ApiInstance";
 
-// Fetch favorite institutes
-export const fetchFavoriteInstitutesService = async ({ page = 1, limit = 10 }) => {
+// ================= FETCH FAVORITES =================
+export const fetchFavoriteInstitutesService = async ({
+    page = 1,
+    limit = 10,
+}) => {
     const token = localStorage.getItem("uuid");
-    try {
-        const response = await apiInstance.get(`${baseUrl}/favorite-institute`, {
+
+    const response = await apiInstance.get(
+        `${baseUrl}/favorite-institute`,
+        {
             headers: {
                 Authorization: `Bearer ${token}`,
                 "Content-Type": "application/json",
             },
-            params: { page: parseInt(page), limit: parseInt(limit) }
-        });
-        return response.data;
-    } catch (error) {
-        throw error;
-    }
+            params: {
+                page: Number(page),
+                limit: Number(limit),
+            },
+        }
+    );
+
+    return response.data;
 };
 
-// Toggle favorite (GET API)
-export const toggleFavoriteInstituteService = async (instituteId) => {
+// ================= TOGGLE FAVORITE =================
+// SAME API for add & remove (backend logic)
+export const toggleFavoriteInstituteService = async (id) => {
     const token = localStorage.getItem("uuid");
+
     const response = await apiInstance.get(
-        `${baseUrl}/favorite-institute/${instituteId}`,
+        `${baseUrl}/favorite-institute/${id}`,
         {
             headers: {
                 Authorization: `Bearer ${token}`,
@@ -74,5 +76,6 @@ export const toggleFavoriteInstituteService = async (instituteId) => {
             },
         }
     );
+
     return response.data;
 };
